@@ -725,6 +725,42 @@ function runSuiteWithOptions( defaultOptions ) {
 
 	} );
 
+	describe( 'Closest point maxThreshold', () => {
+
+		const geometry = new BufferGeometry().setFromPoints( [
+			new Vector3(),
+			new Vector3( 2, 0, 0 ),
+			new Vector3( 0, 2, 0 ),
+		] );
+		const bvh = new MeshBVH( geometry );
+
+		it( 'should reject a point inside the bounds but too far from the triangle', () => {
+
+			const point = new Vector3( 2, 2, 0 );
+			const target = {};
+
+			// The closest point is ( 1, 1, 0 ), at a distance of sqrt( 2 ).
+			expect( bvh.closestPointToPoint( point, target, 0, 1 ) ).toBeNull();
+			expect( target ).toEqual( {} );
+			expect( bvh.closestPointToPoint( point, target, 0, 2 ).distance ).toBeCloseTo( Math.SQRT2 );
+
+		} );
+
+		it( 'should leave both targets unchanged when a leaf contains no triangle within range', () => {
+
+			const matrix = new Matrix4().makeTranslation( 0, 0, 2 );
+			const target1 = {};
+			const target2 = {};
+
+			expect( bvh.closestPointToGeometry( geometry, matrix, target1, target2, 0, 1 ) ).toBeNull();
+			expect( target1 ).toEqual( {} );
+			expect( target2 ).toEqual( {} );
+			expect( bvh.closestPointToGeometry( geometry, matrix, target1, target2, 0, 3 ).distance ).toBe( 2 );
+
+		} );
+
+	} );
+
 	describe( 'Distance To Point', () => {
 
 		// error to account for the geometry

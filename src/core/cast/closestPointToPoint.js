@@ -64,7 +64,7 @@ export function closestPointToPoint(
 
 	);
 
-	if ( closestDistanceSq === Infinity ) return null;
+	if ( closestDistanceSq === Infinity || closestDistanceSq > maxThresholdSq ) return null;
 
 	const closestDistance = Math.sqrt( closestDistanceSq );
 

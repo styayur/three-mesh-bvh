@@ -236,7 +236,7 @@ export function closestPointToGeometry/* @echo INDIRECT_STRING */(
 	ExtendedTrianglePool.releasePrimitive( triangle );
 	ExtendedTrianglePool.releasePrimitive( triangle2 );
 
-	if ( closestDistance === Infinity ) {
+	if ( closestDistance === Infinity || closestDistance > maxThreshold ) {
 
 		return null;
 
